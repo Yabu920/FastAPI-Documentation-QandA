@@ -9,9 +9,20 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Give the parameter a default value of None"],
-      "answer_keywords": [["None"], ["default"]],
-      "relevant_sources": ["tutorial/query-params.md#optional-parameters"],
+      "expected_answer_points": [
+        "Give the parameter a default value of None"
+      ],
+      "answer_keywords": [
+        [
+          "None"
+        ],
+        [
+          "default"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params.md#optional-parameters"
+      ],
       "notes": "Section: 'declare optional query parameters, by setting their default to None'."
     },
     {
@@ -20,9 +31,18 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["The value is converted to True", "1, true, on, yes and case variations are all True"],
-      "answer_keywords": [["True"]],
-      "relevant_sources": ["tutorial/query-params.md#query-parameter-type-conversion"],
+      "expected_answer_points": [
+        "The value is converted to True",
+        "1, true, on, yes and case variations are all True"
+      ],
+      "answer_keywords": [
+        [
+          "True"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params.md#query-parameter-type-conversion"
+      ],
       "notes": "Section lists 1/True/true/on/yes as True, and 0/false/off/no as False."
     },
     {
@@ -31,9 +51,21 @@
       "category": "troubleshooting",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Path operations are evaluated in order", "Otherwise /users/{user_id} would match /users/me with user_id = 'me'"],
-      "answer_keywords": [["order"], ["me"]],
-      "relevant_sources": ["tutorial/path-params.md#order-matters"],
+      "expected_answer_points": [
+        "Path operations are evaluated in order",
+        "Otherwise /users/{user_id} would match /users/me with user_id = 'me'"
+      ],
+      "answer_keywords": [
+        [
+          "order"
+        ],
+        [
+          "me"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/path-params.md#order-matters"
+      ],
       "notes": "Section 'Order matters'."
     },
     {
@@ -42,9 +74,18 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Use a standard Python Enum as the parameter type"],
-      "answer_keywords": [["Enum"]],
-      "relevant_sources": ["tutorial/path-params.md#predefined-values", "tutorial/path-params.md#create-an-enum-class"],
+      "expected_answer_points": [
+        "Use a standard Python Enum as the parameter type"
+      ],
+      "answer_keywords": [
+        [
+          "Enum"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/path-params.md#predefined-values",
+        "tutorial/path-params.md#create-an-enum-class"
+      ],
       "notes": "Section 'Predefined values': use a standard Python Enum."
     },
     {
@@ -53,9 +94,17 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Pass a pattern to Query"],
-      "answer_keywords": [["pattern"]],
-      "relevant_sources": ["tutorial/query-params-str-validations.md#add-regular-expressions"],
+      "expected_answer_points": [
+        "Pass a pattern to Query"
+      ],
+      "answer_keywords": [
+        [
+          "pattern"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params-str-validations.md#add-regular-expressions"
+      ],
       "notes": "Section 'Add regular expressions': define a regular expression pattern."
     },
     {
@@ -64,9 +113,22 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Import CORSMiddleware and add it with app.add_middleware", "Provide the list of allowed origins (allow_origins)"],
-      "answer_keywords": [["CORSMiddleware"], ["allow_origins", "origins"]],
-      "relevant_sources": ["tutorial/cors.md#use-corsmiddleware"],
+      "expected_answer_points": [
+        "Import CORSMiddleware and add it with app.add_middleware",
+        "Provide the list of allowed origins (allow_origins)"
+      ],
+      "answer_keywords": [
+        [
+          "CORSMiddleware"
+        ],
+        [
+          "allow_origins",
+          "origins"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/cors.md#use-corsmiddleware"
+      ],
       "notes": "Section 'Use CORSMiddleware'."
     },
     {
@@ -75,9 +137,17 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Use the --workers command line option with fastapi run or uvicorn"],
-      "answer_keywords": [["workers"]],
-      "relevant_sources": ["deployment/server-workers.md#multiple-workers"],
+      "expected_answer_points": [
+        "Use the --workers command line option with fastapi run or uvicorn"
+      ],
+      "answer_keywords": [
+        [
+          "workers"
+        ]
+      ],
+      "relevant_sources": [
+        "deployment/server-workers.md#multiple-workers"
+      ],
       "notes": "Section 'Multiple workers': --workers option."
     },
     {
@@ -86,21 +156,53 @@
       "category": "direct",
       "split": "dev",
       "answerability": "answerable",
-      "expected_answer_points": ["Defining startup and shutdown logic", "An async context manager with yield: code before yield runs before requests are served, code after yield runs at shutdown"],
-      "answer_keywords": [["startup"], ["shutdown"], ["yield"]],
-      "relevant_sources": ["advanced/events.md#lifespan", "advanced/events.md#lifespan-function"],
+      "expected_answer_points": [
+        "Defining startup and shutdown logic",
+        "An async context manager with yield: code before yield runs before requests are served, code after yield runs at shutdown"
+      ],
+      "answer_keywords": [
+        [
+          "startup"
+        ],
+        [
+          "shutdown"
+        ],
+        [
+          "yield"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/events.md#lifespan",
+        "advanced/events.md#lifespan-function"
+      ],
       "notes": "Section 'Lifespan'."
     },
-
     {
       "id": "val-01",
       "question": "How does FastAPI decide whether a function parameter is read from the path, the query string, or the request body?",
       "category": "multi-step",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Declared in the path -> path parameter", "Singular type (int, str, ...) -> query parameter", "Pydantic model -> request body"],
-      "answer_keywords": [["path"], ["query"], ["Pydantic", "model"]],
-      "relevant_sources": ["tutorial/body.md#request-body-path-query-parameters"],
+      "expected_answer_points": [
+        "Declared in the path -> path parameter",
+        "Singular type (int, str, ...) -> query parameter",
+        "Pydantic model -> request body"
+      ],
+      "answer_keywords": [
+        [
+          "path"
+        ],
+        [
+          "query"
+        ],
+        [
+          "Pydantic",
+          "model"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/body.md#request-body-path-query-parameters"
+      ],
       "notes": "Section 'Request body + path + query parameters' lists the three rules."
     },
     {
@@ -109,9 +211,17 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Use Body(embed=True)"],
-      "answer_keywords": [["embed"]],
-      "relevant_sources": ["tutorial/body-multiple-params.md#embed-a-single-body-parameter"],
+      "expected_answer_points": [
+        "Use Body(embed=True)"
+      ],
+      "answer_keywords": [
+        [
+          "embed"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/body-multiple-params.md#embed-a-single-body-parameter"
+      ],
       "notes": "Section 'Embed a single body parameter'."
     },
     {
@@ -120,9 +230,18 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Set response_model_exclude_unset=True on the path operation decorator"],
-      "answer_keywords": [["response_model_exclude_unset", "exclude_unset"]],
-      "relevant_sources": ["tutorial/response-model.md#use-the-response-model-exclude-unset-parameter"],
+      "expected_answer_points": [
+        "Set response_model_exclude_unset=True on the path operation decorator"
+      ],
+      "answer_keywords": [
+        [
+          "response_model_exclude_unset",
+          "exclude_unset"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/response-model.md#use-the-response-model-exclude-unset-parameter"
+      ],
       "notes": "Section 'Use the response_model_exclude_unset parameter'."
     },
     {
@@ -131,9 +250,17 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["307 Temporary Redirect"],
-      "answer_keywords": [["307"]],
-      "relevant_sources": ["advanced/custom-response.md#redirectresponse"],
+      "expected_answer_points": [
+        "307 Temporary Redirect"
+      ],
+      "answer_keywords": [
+        [
+          "307"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/custom-response.md#redirectresponse"
+      ],
       "notes": "Section 'RedirectResponse': uses a 307 status code by default."
     },
     {
@@ -142,9 +269,18 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Use the app.dependency_overrides dict: key = original dependency, value = override", "Reset by setting it to an empty dict"],
-      "answer_keywords": [["dependency_overrides"]],
-      "relevant_sources": ["advanced/testing-dependencies.md#use-the-app-dependency-overrides-attribute"],
+      "expected_answer_points": [
+        "Use the app.dependency_overrides dict: key = original dependency, value = override",
+        "Reset by setting it to an empty dict"
+      ],
+      "answer_keywords": [
+        [
+          "dependency_overrides"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/testing-dependencies.md#use-the-app-dependency-overrides-attribute"
+      ],
       "notes": "Section 'Use the app.dependency_overrides attribute'."
     },
     {
@@ -153,9 +289,22 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Pass dependencies to the FastAPI application instance"],
-      "answer_keywords": [["dependencies"], ["FastAPI", "application", "app"]],
-      "relevant_sources": ["tutorial/dependencies/global-dependencies.md#global-dependencies"],
+      "expected_answer_points": [
+        "Pass dependencies to the FastAPI application instance"
+      ],
+      "answer_keywords": [
+        [
+          "dependencies"
+        ],
+        [
+          "FastAPI",
+          "application",
+          "app"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/dependencies/global-dependencies.md#global-dependencies"
+      ],
       "notes": "Section 'Global Dependencies'."
     },
     {
@@ -164,9 +313,19 @@
       "category": "troubleshooting",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Use the --root-path command line option (sets the ASGI root_path)"],
-      "answer_keywords": [["root-path", "root_path"]],
-      "relevant_sources": ["advanced/behind-a-proxy.md#providing-the-root-path", "advanced/behind-a-proxy.md#proxy-with-a-stripped-path-prefix"],
+      "expected_answer_points": [
+        "Use the --root-path command line option (sets the ASGI root_path)"
+      ],
+      "answer_keywords": [
+        [
+          "root-path",
+          "root_path"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/behind-a-proxy.md#providing-the-root-path",
+        "advanced/behind-a-proxy.md#proxy-with-a-stripped-path-prefix"
+      ],
       "notes": "Section 'Providing the root_path'."
     },
     {
@@ -175,9 +334,22 @@
       "category": "multi-step",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["The exec form", "So FastAPI can shut down gracefully and lifespan events are triggered"],
-      "answer_keywords": [["exec"], ["graceful", "lifespan"]],
-      "relevant_sources": ["deployment/docker.md#use-cmd-exec-form"],
+      "expected_answer_points": [
+        "The exec form",
+        "So FastAPI can shut down gracefully and lifespan events are triggered"
+      ],
+      "answer_keywords": [
+        [
+          "exec"
+        ],
+        [
+          "graceful",
+          "lifespan"
+        ]
+      ],
+      "relevant_sources": [
+        "deployment/docker.md#use-cmd-exec-form"
+      ],
       "notes": "Section 'Use CMD - Exec Form'."
     },
     {
@@ -186,9 +358,21 @@
       "category": "multi-step",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["Enforces a correctly set Host header to guard against HTTP Host Header attacks", "Invalid requests get a 400 response"],
-      "answer_keywords": [["Host"], ["400"]],
-      "relevant_sources": ["advanced/middleware.md#trustedhostmiddleware"],
+      "expected_answer_points": [
+        "Enforces a correctly set Host header to guard against HTTP Host Header attacks",
+        "Invalid requests get a 400 response"
+      ],
+      "answer_keywords": [
+        [
+          "Host"
+        ],
+        [
+          "400"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/middleware.md#trustedhostmiddleware"
+      ],
       "notes": "Section 'TrustedHostMiddleware'."
     },
     {
@@ -197,9 +381,19 @@
       "category": "troubleshooting",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["To protect against timing attacks: the comparison takes the same time regardless of where strings differ"],
-      "answer_keywords": [["timing", "time"]],
-      "relevant_sources": ["advanced/security/http-basic-auth.md#fix-it-with-secrets-compare-digest", "advanced/security/http-basic-auth.md#timing-attacks"],
+      "expected_answer_points": [
+        "To protect against timing attacks: the comparison takes the same time regardless of where strings differ"
+      ],
+      "answer_keywords": [
+        [
+          "timing",
+          "time"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/security/http-basic-auth.md#fix-it-with-secrets-compare-digest",
+        "advanced/security/http-basic-auth.md#timing-attacks"
+      ],
       "notes": "Sections 'Timing Attacks' and 'Fix it with secrets.compare_digest()'."
     },
     {
@@ -208,9 +402,26 @@
       "category": "comparison",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["dev: development mode, auto-reload enabled, listens on 127.0.0.1", "run: production mode, auto-reload disabled, listens on 0.0.0.0"],
-      "answer_keywords": [["reload"], ["127.0.0.1", "localhost"], ["0.0.0.0"]],
-      "relevant_sources": ["fastapi-cli.md#fastapi-dev", "fastapi-cli.md#fastapi-run"],
+      "expected_answer_points": [
+        "dev: development mode, auto-reload enabled, listens on 127.0.0.1",
+        "run: production mode, auto-reload disabled, listens on 0.0.0.0"
+      ],
+      "answer_keywords": [
+        [
+          "reload"
+        ],
+        [
+          "127.0.0.1",
+          "localhost"
+        ],
+        [
+          "0.0.0.0"
+        ]
+      ],
+      "relevant_sources": [
+        "fastapi-cli.md#fastapi-dev",
+        "fastapi-cli.md#fastapi-run"
+      ],
       "notes": "Both sections of fastapi-cli.md."
     },
     {
@@ -219,9 +430,17 @@
       "category": "direct",
       "split": "val",
       "answerability": "answerable",
-      "expected_answer_points": ["httpx"],
-      "answer_keywords": [["httpx"]],
-      "relevant_sources": ["tutorial/testing.md#using-testclient"],
+      "expected_answer_points": [
+        "httpx"
+      ],
+      "answer_keywords": [
+        [
+          "httpx"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/testing.md#using-testclient"
+      ],
       "notes": "Section 'Using TestClient': 'first install httpx'."
     },
     {
@@ -230,7 +449,9 @@
       "category": "insufficient-evidence",
       "split": "val",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["The documentation does not cover rate limiting; the system should abstain"],
+      "expected_answer_points": [
+        "The documentation does not cover rate limiting; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'rate limit', 'rate-limit', 'throttl' finds no file in the corpus."
@@ -241,21 +462,30 @@
       "category": "insufficient-evidence",
       "split": "val",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["Sentry is not mentioned in the documentation; the system should abstain"],
+      "expected_answer_points": [
+        "Sentry is not mentioned in the documentation; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'sentry' finds no file in the corpus."
     },
-
     {
       "id": "test-01",
       "question": "How do I make a query parameter required?",
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Do not declare a default value for it"],
-      "answer_keywords": [["default"]],
-      "relevant_sources": ["tutorial/query-params.md#required-query-parameters"],
+      "expected_answer_points": [
+        "Do not declare a default value for it"
+      ],
+      "answer_keywords": [
+        [
+          "default"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params.md#required-query-parameters"
+      ],
       "notes": "Section 'Required query parameters'."
     },
     {
@@ -264,9 +494,20 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Use the :path convertor from Starlette, e.g. /files/{file_path:path}"],
-      "answer_keywords": [[":path", "path convertor", "path converter"]],
-      "relevant_sources": ["tutorial/path-params.md#path-convertor", "tutorial/path-params.md#path-parameters-containing-paths"],
+      "expected_answer_points": [
+        "Use the :path convertor from Starlette, e.g. /files/{file_path:path}"
+      ],
+      "answer_keywords": [
+        [
+          ":path",
+          "path convertor",
+          "path converter"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/path-params.md#path-convertor",
+        "tutorial/path-params.md#path-parameters-containing-paths"
+      ],
       "notes": "Section 'Path convertor'."
     },
     {
@@ -275,9 +516,17 @@
       "category": "troubleshooting",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Declare an alias in Query, e.g. alias=\"item-query\""],
-      "answer_keywords": [["alias"]],
-      "relevant_sources": ["tutorial/query-params-str-validations.md#alias-parameters"],
+      "expected_answer_points": [
+        "Declare an alias in Query, e.g. alias=\"item-query\""
+      ],
+      "answer_keywords": [
+        [
+          "alias"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params-str-validations.md#alias-parameters"
+      ],
       "notes": "Section 'Alias parameters'."
     },
     {
@@ -286,9 +535,21 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Declare the parameter with a list type", "You must use Query explicitly, otherwise it would be interpreted as a request body"],
-      "answer_keywords": [["list"], ["Query"]],
-      "relevant_sources": ["tutorial/query-params-str-validations.md#query-parameter-list-multiple-values"],
+      "expected_answer_points": [
+        "Declare the parameter with a list type",
+        "You must use Query explicitly, otherwise it would be interpreted as a request body"
+      ],
+      "answer_keywords": [
+        [
+          "list"
+        ],
+        [
+          "Query"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params-str-validations.md#query-parameter-list-multiple-values"
+      ],
       "notes": "Section 'Query parameter list / multiple values'."
     },
     {
@@ -297,9 +558,17 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Pass deprecated=True to Query"],
-      "answer_keywords": [["deprecated"]],
-      "relevant_sources": ["tutorial/query-params-str-validations.md#deprecating-parameters"],
+      "expected_answer_points": [
+        "Pass deprecated=True to Query"
+      ],
+      "answer_keywords": [
+        [
+          "deprecated"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/query-params-str-validations.md#deprecating-parameters"
+      ],
       "notes": "Section 'Deprecating parameters'."
     },
     {
@@ -308,9 +577,19 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Specify an exact version with ==, or a range such as >=0.112.0,<0.113.0"],
-      "answer_keywords": [["==", ">=", "pin"]],
-      "relevant_sources": ["deployment/versions.md#pin-your-fastapi-version"],
+      "expected_answer_points": [
+        "Specify an exact version with ==, or a range such as >=0.112.0,<0.113.0"
+      ],
+      "answer_keywords": [
+        [
+          "==",
+          ">=",
+          "pin"
+        ]
+      ],
+      "relevant_sources": [
+        "deployment/versions.md#pin-your-fastapi-version"
+      ],
       "notes": "Section 'Pin your fastapi version'."
     },
     {
@@ -319,9 +598,17 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Use Path with ge=1"],
-      "answer_keywords": [["ge"]],
-      "relevant_sources": ["tutorial/path-params-numeric-validations.md#number-validations-greater-than-or-equal"],
+      "expected_answer_points": [
+        "Use Path with ge=1"
+      ],
+      "answer_keywords": [
+        [
+          "ge"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/path-params-numeric-validations.md#number-validations-greater-than-or-equal"
+      ],
       "notes": "Section 'Number validations: greater than or equal'."
     },
     {
@@ -330,9 +617,21 @@
       "category": "troubleshooting",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Singular values are assumed to be query parameters", "Declare it with Body to make it a body key"],
-      "answer_keywords": [["Body"], ["query"]],
-      "relevant_sources": ["tutorial/body-multiple-params.md#singular-values-in-body"],
+      "expected_answer_points": [
+        "Singular values are assumed to be query parameters",
+        "Declare it with Body to make it a body key"
+      ],
+      "answer_keywords": [
+        [
+          "Body"
+        ],
+        [
+          "query"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/body-multiple-params.md#singular-values-in-body"
+      ],
       "notes": "Section 'Singular values in body'."
     },
     {
@@ -341,9 +640,23 @@
       "category": "comparison",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["response_model takes priority"],
-      "answer_keywords": [["response_model"], ["priority", "used", "wins", "prefer"]],
-      "relevant_sources": ["tutorial/response-model.md#response-model-priority"],
+      "expected_answer_points": [
+        "response_model takes priority"
+      ],
+      "answer_keywords": [
+        [
+          "response_model"
+        ],
+        [
+          "priority",
+          "used",
+          "wins",
+          "prefer"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/response-model.md#response-model-priority"
+      ],
       "notes": "Section 'response_model Priority'."
     },
     {
@@ -352,9 +665,17 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Set response_model=None on the path operation"],
-      "answer_keywords": [["None"]],
-      "relevant_sources": ["tutorial/response-model.md#disable-response-model"],
+      "expected_answer_points": [
+        "Set response_model=None on the path operation"
+      ],
+      "answer_keywords": [
+        [
+          "None"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/response-model.md#disable-response-model"
+      ],
       "notes": "Section 'Disable Response Model'."
     },
     {
@@ -363,9 +684,21 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Register an exception handler for RequestValidationError with @app.exception_handler(RequestValidationError)", "The handler receives the Request and the exception"],
-      "answer_keywords": [["RequestValidationError"], ["exception_handler"]],
-      "relevant_sources": ["tutorial/handling-errors.md#override-request-validation-exceptions"],
+      "expected_answer_points": [
+        "Register an exception handler for RequestValidationError with @app.exception_handler(RequestValidationError)",
+        "The handler receives the Request and the exception"
+      ],
+      "answer_keywords": [
+        [
+          "RequestValidationError"
+        ],
+        [
+          "exception_handler"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/handling-errors.md#override-request-validation-exceptions"
+      ],
       "notes": "Section 'Override request validation exceptions'."
     },
     {
@@ -374,9 +707,19 @@
       "category": "troubleshooting",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["It excludes anything involving credentials such as cookies and Authorization headers"],
-      "answer_keywords": [["credentials", "Cookies", "Authorization"]],
-      "relevant_sources": ["tutorial/cors.md#wildcards"],
+      "expected_answer_points": [
+        "It excludes anything involving credentials such as cookies and Authorization headers"
+      ],
+      "answer_keywords": [
+        [
+          "credentials",
+          "Cookies",
+          "Authorization"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/cors.md#wildcards"
+      ],
       "notes": "Section 'Wildcards'."
     },
     {
@@ -385,9 +728,26 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["A task function", "Positional arguments passed to it in order", "Keyword arguments passed to it"],
-      "answer_keywords": [["function"], ["arguments", "args"], ["keyword"]],
-      "relevant_sources": ["tutorial/background-tasks.md#add-the-background-task"],
+      "expected_answer_points": [
+        "A task function",
+        "Positional arguments passed to it in order",
+        "Keyword arguments passed to it"
+      ],
+      "answer_keywords": [
+        [
+          "function"
+        ],
+        [
+          "arguments",
+          "args"
+        ],
+        [
+          "keyword"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/background-tasks.md#add-the-background-task"
+      ],
       "notes": "Section 'Add the background task'."
     },
     {
@@ -396,9 +756,23 @@
       "category": "comparison",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["A mounted application is completely independent", "The main app's OpenAPI schema and docs do not include anything from the mounted application"],
-      "answer_keywords": [["independent"], ["OpenAPI", "docs"]],
-      "relevant_sources": ["tutorial/static-files.md#what-is-mounting", "advanced/sub-applications.md#sub-applications-mounts"],
+      "expected_answer_points": [
+        "A mounted application is completely independent",
+        "The main app's OpenAPI schema and docs do not include anything from the mounted application"
+      ],
+      "answer_keywords": [
+        [
+          "independent"
+        ],
+        [
+          "OpenAPI",
+          "docs"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/static-files.md#what-is-mounting",
+        "advanced/sub-applications.md#sub-applications-mounts"
+      ],
       "notes": "Section 'What is Mounting'."
     },
     {
@@ -407,9 +781,21 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Decorate a function with @app.middleware(\"http\")", "It receives the request and call_next, and can modify the response"],
-      "answer_keywords": [["middleware"], ["call_next"]],
-      "relevant_sources": ["tutorial/middleware.md#create-a-middleware"],
+      "expected_answer_points": [
+        "Decorate a function with @app.middleware(\"http\")",
+        "It receives the request and call_next, and can modify the response"
+      ],
+      "answer_keywords": [
+        [
+          "middleware"
+        ],
+        [
+          "call_next"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/middleware.md#create-a-middleware"
+      ],
       "notes": "Section 'Create a middleware'."
     },
     {
@@ -418,9 +804,25 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["filename", "content_type", "file (a SpooledTemporaryFile)"],
-      "answer_keywords": [["filename"], ["content_type"], ["file"]],
-      "relevant_sources": ["tutorial/request-files.md#uploadfile"],
+      "expected_answer_points": [
+        "filename",
+        "content_type",
+        "file (a SpooledTemporaryFile)"
+      ],
+      "answer_keywords": [
+        [
+          "filename"
+        ],
+        [
+          "content_type"
+        ],
+        [
+          "file"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/request-files.md#uploadfile"
+      ],
       "notes": "Section 'UploadFile' lists filename, content_type, file."
     },
     {
@@ -429,9 +831,24 @@
       "category": "troubleshooting",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Header converts underscores to hyphens automatically", "HTTP headers are case-insensitive", "Disable with convert_underscores=False"],
-      "answer_keywords": [["underscore"], ["hyphen", "dash", "-"]],
-      "relevant_sources": ["tutorial/header-params.md#automatic-conversion"],
+      "expected_answer_points": [
+        "Header converts underscores to hyphens automatically",
+        "HTTP headers are case-insensitive",
+        "Disable with convert_underscores=False"
+      ],
+      "answer_keywords": [
+        [
+          "underscore"
+        ],
+        [
+          "hyphen",
+          "dash",
+          "-"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/header-params.md#automatic-conversion"
+      ],
       "notes": "Section 'Automatic conversion'."
     },
     {
@@ -440,9 +857,24 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["They are no longer called: it is all lifespan or all events, not both"],
-      "answer_keywords": [["lifespan"], ["no longer", "not be called", "not called", "won't be called", "will not"]],
-      "relevant_sources": ["advanced/events.md#alternative-events-deprecated"],
+      "expected_answer_points": [
+        "They are no longer called: it is all lifespan or all events, not both"
+      ],
+      "answer_keywords": [
+        [
+          "lifespan"
+        ],
+        [
+          "no longer",
+          "not be called",
+          "not called",
+          "won't be called",
+          "will not"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/events.md#alternative-events-deprecated"
+      ],
       "notes": "Warning in section 'Alternative Events (deprecated)'."
     },
     {
@@ -451,9 +883,17 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Use the default_response_class parameter when creating FastAPI or APIRouter"],
-      "answer_keywords": [["default_response_class"]],
-      "relevant_sources": ["advanced/custom-response.md#default-response-class"],
+      "expected_answer_points": [
+        "Use the default_response_class parameter when creating FastAPI or APIRouter"
+      ],
+      "answer_keywords": [
+        [
+          "default_response_class"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/custom-response.md#default-response-class"
+      ],
       "notes": "Section 'Default response class'."
     },
     {
@@ -462,9 +902,17 @@
       "category": "troubleshooting",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["No: convert it first with jsonable_encoder"],
-      "answer_keywords": [["jsonable_encoder"]],
-      "relevant_sources": ["advanced/response-directly.md#using-the-jsonable-encoder-in-a-response"],
+      "expected_answer_points": [
+        "No: convert it first with jsonable_encoder"
+      ],
+      "answer_keywords": [
+        [
+          "jsonable_encoder"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/response-directly.md#using-the-jsonable-encoder-in-a-response"
+      ],
       "notes": "Section 'Using the jsonable_encoder in a Response'."
     },
     {
@@ -473,9 +921,25 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Add GZipMiddleware", "minimum_size (default 500 bytes)", "compresslevel (1-9, default 9)"],
-      "answer_keywords": [["GZipMiddleware"], ["minimum_size"], ["compresslevel"]],
-      "relevant_sources": ["advanced/middleware.md#gzipmiddleware"],
+      "expected_answer_points": [
+        "Add GZipMiddleware",
+        "minimum_size (default 500 bytes)",
+        "compresslevel (1-9, default 9)"
+      ],
+      "answer_keywords": [
+        [
+          "GZipMiddleware"
+        ],
+        [
+          "minimum_size"
+        ],
+        [
+          "compresslevel"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/middleware.md#gzipmiddleware"
+      ],
       "notes": "Section 'GZipMiddleware'."
     },
     {
@@ -484,9 +948,17 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Set include_in_schema=False"],
-      "answer_keywords": [["include_in_schema"]],
-      "relevant_sources": ["advanced/path-operation-advanced-configuration.md#exclude-from-openapi"],
+      "expected_answer_points": [
+        "Set include_in_schema=False"
+      ],
+      "answer_keywords": [
+        [
+          "include_in_schema"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/path-operation-advanced-configuration.md#exclude-from-openapi"
+      ],
       "notes": "Section 'Exclude from OpenAPI'."
     },
     {
@@ -495,9 +967,21 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Set docs_url to the new path", "Set redoc_url=None"],
-      "answer_keywords": [["docs_url"], ["redoc_url"]],
-      "relevant_sources": ["tutorial/metadata.md#docs-urls"],
+      "expected_answer_points": [
+        "Set docs_url to the new path",
+        "Set redoc_url=None"
+      ],
+      "answer_keywords": [
+        [
+          "docs_url"
+        ],
+        [
+          "redoc_url"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/metadata.md#docs-urls"
+      ],
       "notes": "Section 'Docs URLs'."
     },
     {
@@ -506,9 +990,21 @@
       "category": "comparison",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["401 Unauthorized now (with a WWW-Authenticate header)", "403 Forbidden before 0.122.0"],
-      "answer_keywords": [["401"], ["403"]],
-      "relevant_sources": ["how-to/authentication-error-status-code.md#use-old-403-authentication-error-status-codes"],
+      "expected_answer_points": [
+        "401 Unauthorized now (with a WWW-Authenticate header)",
+        "403 Forbidden before 0.122.0"
+      ],
+      "answer_keywords": [
+        [
+          "401"
+        ],
+        [
+          "403"
+        ]
+      ],
+      "relevant_sources": [
+        "how-to/authentication-error-status-code.md#use-old-403-authentication-error-status-codes"
+      ],
       "notes": "Page 'Use old 403 authentication error status codes'."
     },
     {
@@ -517,9 +1013,23 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Read openapi_url from Pydantic settings and pass it to FastAPI", "Set the OPENAPI_URL environment variable to an empty string; /docs then returns 404"],
-      "answer_keywords": [["openapi_url"], ["empty", "\"\"", "''"]],
-      "relevant_sources": ["how-to/conditional-openapi.md#conditional-openapi-from-settings-and-env-vars"],
+      "expected_answer_points": [
+        "Read openapi_url from Pydantic settings and pass it to FastAPI",
+        "Set the OPENAPI_URL environment variable to an empty string; /docs then returns 404"
+      ],
+      "answer_keywords": [
+        [
+          "openapi_url"
+        ],
+        [
+          "empty",
+          "\"\"",
+          "''"
+        ]
+      ],
+      "relevant_sources": [
+        "how-to/conditional-openapi.md#conditional-openapi-from-settings-and-env-vars"
+      ],
       "notes": "Section 'Conditional OpenAPI from settings and env vars'."
     },
     {
@@ -528,9 +1038,22 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Use async def when you call libraries with await", "Use def when the library does not support await (most database libraries)", "If unsure, use def"],
-      "answer_keywords": [["await"], ["def"]],
-      "relevant_sources": ["async.md#in-a-hurry"],
+      "expected_answer_points": [
+        "Use async def when you call libraries with await",
+        "Use def when the library does not support await (most database libraries)",
+        "If unsure, use def"
+      ],
+      "answer_keywords": [
+        [
+          "await"
+        ],
+        [
+          "def"
+        ]
+      ],
+      "relevant_sources": [
+        "async.md#in-a-hurry"
+      ],
       "notes": "Section 'In a hurry?' TL;DR."
     },
     {
@@ -539,9 +1062,23 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Uvicorn (the default in the fastapi command)", "Hypercorn, Daphne, Granian"],
-      "answer_keywords": [["Uvicorn"], ["Hypercorn", "Daphne", "Granian"]],
-      "relevant_sources": ["deployment/manually.md#asgi-servers"],
+      "expected_answer_points": [
+        "Uvicorn (the default in the fastapi command)",
+        "Hypercorn, Daphne, Granian"
+      ],
+      "answer_keywords": [
+        [
+          "Uvicorn"
+        ],
+        [
+          "Hypercorn",
+          "Daphne",
+          "Granian"
+        ]
+      ],
+      "relevant_sources": [
+        "deployment/manually.md#asgi-servers"
+      ],
       "notes": "Section 'ASGI Servers'."
     },
     {
@@ -550,9 +1087,20 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["About 3 months"],
-      "answer_keywords": [["3 months", "three months", "90 days"]],
-      "relevant_sources": ["deployment/https.md#lets-encrypt", "deployment/https.md#certificate-renewal"],
+      "expected_answer_points": [
+        "About 3 months"
+      ],
+      "answer_keywords": [
+        [
+          "3 months",
+          "three months",
+          "90 days"
+        ]
+      ],
+      "relevant_sources": [
+        "deployment/https.md#lets-encrypt",
+        "deployment/https.md#certificate-renewal"
+      ],
       "notes": "Sections 'Let's Encrypt' and 'Certificate Renewal': short-lived, about 3 months."
     },
     {
@@ -561,9 +1109,21 @@
       "category": "direct",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Wrap it with WSGIMiddleware from a2wsgi and mount it under a path", "fastapi.middleware.wsgi is deprecated"],
-      "answer_keywords": [["WSGIMiddleware"], ["a2wsgi"]],
-      "relevant_sources": ["advanced/wsgi.md#using-wsgimiddleware"],
+      "expected_answer_points": [
+        "Wrap it with WSGIMiddleware from a2wsgi and mount it under a path",
+        "fastapi.middleware.wsgi is deprecated"
+      ],
+      "answer_keywords": [
+        [
+          "WSGIMiddleware"
+        ],
+        [
+          "a2wsgi"
+        ]
+      ],
+      "relevant_sources": [
+        "advanced/wsgi.md#using-wsgimiddleware"
+      ],
       "notes": "Section 'Using WSGIMiddleware'."
     },
     {
@@ -572,9 +1132,21 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Only once per request; the value is cached", "Set use_cache=False in Depends to call it every time"],
-      "answer_keywords": [["once"], ["use_cache"]],
-      "relevant_sources": ["tutorial/dependencies/sub-dependencies.md#using-the-same-dependency-multiple-times"],
+      "expected_answer_points": [
+        "Only once per request; the value is cached",
+        "Set use_cache=False in Depends to call it every time"
+      ],
+      "answer_keywords": [
+        [
+          "once"
+        ],
+        [
+          "use_cache"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/dependencies/sub-dependencies.md#using-the-same-dependency-multiple-times"
+      ],
       "notes": "Section 'Using the same dependency multiple times'."
     },
     {
@@ -583,9 +1155,18 @@
       "category": "multi-step",
       "split": "test",
       "answerability": "answerable",
-      "expected_answer_points": ["Use item.model_dump(exclude_unset=True) to get only the fields that were sent"],
-      "answer_keywords": [["exclude_unset"]],
-      "relevant_sources": ["tutorial/body-updates.md#using-pydantics-exclude-unset-parameter", "tutorial/body-updates.md#partial-updates-with-patch"],
+      "expected_answer_points": [
+        "Use item.model_dump(exclude_unset=True) to get only the fields that were sent"
+      ],
+      "answer_keywords": [
+        [
+          "exclude_unset"
+        ]
+      ],
+      "relevant_sources": [
+        "tutorial/body-updates.md#using-pydantics-exclude-unset-parameter",
+        "tutorial/body-updates.md#partial-updates-with-patch"
+      ],
       "notes": "Section 'Using Pydantic's exclude_unset parameter'."
     },
     {
@@ -594,7 +1175,9 @@
       "category": "insufficient-evidence",
       "split": "test",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["Not documented in the corpus; the system should abstain"],
+      "expected_answer_points": [
+        "Not documented in the corpus; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'body size' and 'max_body' finds nothing."
@@ -605,7 +1188,9 @@
       "category": "insufficient-evidence",
       "split": "test",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["HTTP/3 is not mentioned; the system should abstain"],
+      "expected_answer_points": [
+        "HTTP/3 is not mentioned; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'HTTP/3' finds nothing (only HTTP/2 for Hypercorn)."
@@ -616,7 +1201,9 @@
       "category": "insufficient-evidence",
       "split": "test",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["Prometheus is not mentioned; the system should abstain"],
+      "expected_answer_points": [
+        "Prometheus is not mentioned; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'prometheus' finds nothing."
@@ -627,7 +1214,9 @@
       "category": "insufficient-evidence",
       "split": "test",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["gRPC is not mentioned; the system should abstain"],
+      "expected_answer_points": [
+        "gRPC is not mentioned; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'grpc' finds nothing."
@@ -638,10 +1227,78 @@
       "category": "insufficient-evidence",
       "split": "test",
       "answerability": "insufficient_evidence",
-      "expected_answer_points": ["memcached is not mentioned; the system should abstain"],
+      "expected_answer_points": [
+        "memcached is not mentioned; the system should abstain"
+      ],
       "answer_keywords": [],
       "relevant_sources": [],
       "notes": "grep for 'memcached' finds nothing."
+    },
+    {
+      "id": "rl-dev-unknown-01",
+      "question": "What is the current inventory in the FastAPI maintainers private warehouse?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
+    },
+    {
+      "id": "rl-dev-unknown-02",
+      "question": "What is the exact serial number of my production server motherboard?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
+    },
+    {
+      "id": "rl-dev-unknown-03",
+      "question": "What is the password for our private staging database?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
+    },
+    {
+      "id": "rl-dev-unknown-04",
+      "question": "Which player won my local chess clubs last match?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
+    },
+    {
+      "id": "rl-dev-unknown-05",
+      "question": "What is the balance in my personal bank account?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
+    },
+    {
+      "id": "rl-dev-unknown-06",
+      "question": "What was the weather at my office at noon yesterday?",
+      "category": "insufficient-evidence",
+      "split": "dev",
+      "answerability": "insufficient_evidence",
+      "expected_answer_points": [],
+      "answer_keywords": [],
+      "relevant_sources": [],
+      "notes": "External or private fact not available in FastAPI documentation; development only."
     }
   ]
 }
