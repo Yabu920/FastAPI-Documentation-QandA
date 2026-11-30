@@ -123,3 +123,15 @@ See [experiment analysis and limitations](docs/class3-results.md),
 [demo and team review guide](docs/class3-submission.md).
 The original frozen policy remains available in the UI to demonstrate the
 observed failure; use ordinary Class 2 mode for grounded Q&A.
+
+### Context experiment demo
+
+The validation-only scaled-context experiment achieved 38.57% coverage,
+55% false abstention, 100% correct abstention and 15.71% mean per-seed
+proxy accuracy. Original reward was -0.593 ± 0.169 versus 0 for always
+abstaining. This illustrates a trade-off, not a reliable policy.
+
+Run `python -m docqa.rl_context_experiment` after the original evaluation
+to export the experimental checkpoint. The web UI offers ordinary Q&A,
+original LinUCB and explicitly experimental scaled-context mode, plus
+a separate validation comparison. Ordinary Q&A is the default.

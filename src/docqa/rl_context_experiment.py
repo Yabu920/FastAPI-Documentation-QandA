@@ -1,7 +1,8 @@
 """Exploratory validation-only context scaling and balanced exploration.
 
 Reuses recorded BM25/extractive outputs, preserving original rewards.
-No test data, new answers, or deployed checkpoint changes.
+No test data or new answers. Exports an explicitly experimental checkpoint;
+the original deployed checkpoint is unchanged.
 """
 from __future__ import annotations
 
@@ -71,6 +72,7 @@ def compare(rows):
                    feature_names=["intercept", "log_question_length", "log_top_score",
                                   "relative_score_gap", "log_score_per_word"],
                    results=results,
+                   experimental_checkpoints=variants["scaled_context"]["checkpoints"],
                    training_action_counts={name: [dict(seed=c["seed"], counts=c["counts"])
                                                  for c in result["checkpoints"]]
                                            for name, result in variants.items()})
@@ -86,8 +88,12 @@ def main():
     if out.resolve() in {table.parent.resolve(), Path("reports/rl-mitigation").resolve()}:
         raise ValueError("use a separate output directory")
     summary, runs, decisions, curves = compare(json.loads(table.read_text(encoding="utf-8")))
+    source_summary = json.loads((table.parent / "summary.json").read_text(encoding="utf-8"))
+    summary["settings"] = source_summary["settings"]
+    checkpoints = summary.pop("experimental_checkpoints")
     out.mkdir(parents=True, exist_ok=True)
     (out/"summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out/"checkpoints.json").write_text(json.dumps(checkpoints, indent=2), encoding="utf-8")
     write_csv(out/"seed-results.csv", runs)
     write_csv(out/"decisions.csv", decisions)
     write_csv(out/"learning-curves.csv", curves)

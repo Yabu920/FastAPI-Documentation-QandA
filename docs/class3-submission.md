@@ -53,3 +53,12 @@ authored by a member.
 Do not claim the learner beats the best fixed policy or that a Transformer
 was evaluated for these results. Clearly distinguish the original held-out
 experiment from the exploratory validation-only mitigation.
+
+## Context experiment demo update
+
+Use the Policy dropdown instead of the earlier checkbox. Show ordinary
+Class 2 mode, original LinUCB failure and experimental scaled context only
+as a validation-based research demonstration. Run the context experiment
+before serving to export the checkpoint, and use the separate comparison
+button. Discuss the low proxy accuracy and negative reward; never describe
+the experimental policy as having improved held-out performance.

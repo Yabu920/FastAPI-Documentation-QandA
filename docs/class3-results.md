@@ -138,3 +138,34 @@ Reports are saved separately to reports/rl-context. Only dev/validation rows
 are used; original held-out results and deployed checkpoint remain unchanged.
 No improvement on unseen questions is claimed before the new results are
 reviewed. This does not change the underlying generator or fix its errors.
+
+
+### Recorded context experiment
+
+Evidence commit: 19b0b2e. [Validation comparison](../reports/rl-context/summary.json).
+Five seeds, 14 validation questions, original reward, no test reuse.
+
+| Variant | Mean reward ± SD | Coverage | Mean per-seed proxy accuracy | False abstention | Correct abstention |
+|---|---:|---:|---:|---:|---:|
+| Original | 0.000 ± 0.000 | 0% | N/A | 100% | 100% |
+| Scaled context | -0.593 ± 0.169 | 38.57% | 15.71% | 55% | 100% |
+| Scaled + balanced | -0.529 ± 0.121 | 30% | 6.67% | 65% | 100% |
+
+Scaled context selected 1/3/5/0 passages 2/20/5/43 times across 70
+validation decisions. It reduced false abstention without losing correct
+abstention on the two insufficient-evidence validation questions. It did
+not improve original reward, and proxy accuracy remains poor. Balanced
+warmup improved exploration, but not coverage relative to scaling alone.
+
+Windows verification at this evidence commit: 74 tests passed, 1 warning.
+Class 2 UI correctly answered three inspected questions (required query
+parameter, multiple query values, ge=1 validation) with citations.
+Original adaptive mode declined in-scope requests as expected from its
+learned failure. These are specific observed cases, not a population estimate.
+
+The UI now offers an explicitly experimental scaled-context seed-0 frozen
+policy (selected to illustrate coverage, not because it maximized reward).
+Rerun the context experiment to export its checkpoint and configuration.
+The original policy, reports and ordinary Q&A mode are preserved. No new
+held-out performance or reliable answer quality is claimed. This mode
+is not the default. The additional API requires a new regression run.
