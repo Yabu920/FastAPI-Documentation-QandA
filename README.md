@@ -135,3 +135,17 @@ Run `python -m docqa.rl_context_experiment` after the original evaluation
 to export the experimental checkpoint. The web UI offers ordinary Q&A,
 original LinUCB and explicitly experimental scaled-context mode, plus
 a separate validation comparison. Ordinary Q&A is the default.
+
+### Final quality experiment and verified demo
+
+Evidence-aware retrieval/extraction increased validation proxy accuracy (mean per seed among answered) from 15.71% to 28.36%, coverage from 38.57% to 45.71%, and reward from -0.5932 to -0.5575. Correct abstention remained 100% on two insufficient-evidence validation questions. Mean estimated token units declined from 360.31 to 289.63. Neither variant beats always-abstain on reward. The improved RAG remains an offline experiment, not a deployed live policy. See [quality report](reports/rl-quality/summary.json) and [full results](docs/class3-results.md).
+
+Windows verification at commit `2629baa`: **78 passed, 1 warning, 10.56 seconds** (`pytest -m "not slow"`), followed by successful offline server startup. The warning was a Starlette TestClient deprecation. This is a reported local test run, not a new CI run.
+
+For the submission branch, use PowerShell from the repository root:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify-class3.ps1 -Serve
+```
+
+The script uses the existing lightweight environment (or installs it if absent), checks tests and questions, then serves the committed demo artifacts without overwriting them. To reproduce all four experiments separately, add `-Reproduce` (with or without `-Serve`). New reports and a dependency snapshot are written under ignored `reports/reproductions/`; the recorded evidence and manual review are preserved. The server still uses the committed reports. See the [submission checklist](docs/class3-submission.md).

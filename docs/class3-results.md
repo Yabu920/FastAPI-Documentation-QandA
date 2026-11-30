@@ -203,3 +203,7 @@ two insufficient-evidence questions repeated across seeds.
 No independent test or statistical significance claim is warranted.
 The read-only quality dashboard displays these results; existing live
 answering modes are unchanged. Run final regression tests after updating.
+
+### Final local verification
+
+The user-reported Windows terminal run at commit `2629baa` showed 78 tests passed, one Starlette TestClient deprecation warning, and a duration of 10.56 seconds, followed by successful Uvicorn startup at 127.0.0.1:8000. The quality dashboard browser rendering and subsequent team review remain to be checked. This does not establish reliable adaptive answer quality or independently verified CI results.

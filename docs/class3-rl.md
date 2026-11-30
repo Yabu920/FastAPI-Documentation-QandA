@@ -49,7 +49,6 @@ $env:HF_HUB_OFFLINE="1"
 $env:TRANSFORMERS_OFFLINE="1"
 .\.venv-rl\Scripts\python.exe -m pytest -m "not slow"
 .\.venv-rl\Scripts\python.exe -m docqa check-questions
-.\.venv-rl\Scripts\python.exe -m docqa.rl_evaluate
 $env:DOCQA_CONFIG="configs/rl-offline.json"
 .\.venv-rl\Scripts\python.exe -m uvicorn server.app:app --host 127.0.0.1 --port 8000
 ```
@@ -63,7 +62,7 @@ reports/rl. No results are claimed until those commands finish successfully.
 For the full original Transformer environment follow the Class 2 README.
 Do not mix a checkpoint generated from one configuration with another.
 
-Shortcut for Windows (runs tests, validates the dataset, collects reports, then serves the demo):
+Shortcut for Windows (runs tests, validates the dataset, preserves committed reports, then serves the demo):
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify-class3.ps1 -Serve
@@ -98,3 +97,13 @@ the production checkpoint, or imply that the mitigation improves results.
 Compare both objectives, answer coverage, false/correct abstention and
 proxy accuracy; the already observed original test is not fresh confirmation.
 Reports go to reports/rl-mitigation. No new results are claimed here.
+
+## Preserve submission evidence
+
+The submission branch includes the original, mitigation, context and quality reports. Direct experiment commands with their default output paths can overwrite these files, including the manual-review template. For an audit run all four experiments into a separate timestamped folder using:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify-class3.ps1 -Reproduce
+```
+
+The script captures the installed package versions and does not change the demo checkpoints or recorded reports. `-Serve` is optional. The recorded demo artifacts are required for serving on this branch. Reproduction is an audit, not fresh held-out validation.

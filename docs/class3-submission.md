@@ -62,3 +62,7 @@ as a validation-based research demonstration. Run the context experiment
 before serving to export the checkpoint, and use the separate comparison
 button. Discuss the low proxy accuracy and negative reward; never describe
 the experimental policy as having improved held-out performance.
+
+## Final verification and evidence preservation
+
+The recorded local test run at `2629baa` passed 78 tests with one deprecation warning. Confirm all three dashboard buttons, including Compare answer quality experiments. Show the original held-out comparison, the validation-only mitigation and context results, and the quality comparison (28.36% proxy accuracy, 45.71% coverage, reward -0.5575). Keep the original failure and negative results visible. The last quality experiment is not a deployed answering policy. Do not regenerate reports into their committed paths during demo setup; use `verify-class3.ps1 -Serve` or `-Reproduce` for a separate audit. The script change itself still needs a local smoke check.
