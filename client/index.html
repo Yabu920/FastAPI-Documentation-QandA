@@ -80,7 +80,7 @@
     try {
       const r = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q.value})});
       const d = await r.json();
-      if (!r.ok) { out.innerHTML = `<div class="card bad">${esc(d.detail || r.statusText)}</div>`; return; }
+      if (!r.ok) { out.innerHTML = `<div class="card bad">${esc(Array.isArray(d.detail) ? d.detail.map(e => e.msg || "Invalid input").join("; ") : (d.detail || r.statusText))}</div>`; return; }
       const cites = d.citations.length
         ? `<h3>Sources</h3><ol>${d.citations.map(c => `<li><code>${esc(c.source)}</code> § ${esc(c.section)} <span class="muted">(support ${c.support.toFixed(2)})</span></li>`).join('')}</ol>`
         : `<p class="muted">No citations${d.abstained ? '' : ' (no sentence reached the support threshold)'}.</p>`;
