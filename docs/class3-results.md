@@ -169,3 +169,10 @@ Rerun the context experiment to export its checkpoint and configuration.
 The original policy, reports and ordinary Q&A mode are preserved. No new
 held-out performance or reliable answer quality is claimed. This mode
 is not the default. The additional API requires a new regression run.
+
+
+## Evidence-aware retrieval and generation follow-up
+
+The previous experiments modify the learner but cannot repair irrelevant extractive answers. This isolated experiment recollects development and validation outcomes with normalized BM25, inverse-document-frequency weighted content coverage and heading coverage. Verbatim sentences are ranked by question relevance, specificity, heading relevance and passage rank, with a redundancy penalty. No labels or expected answers enter generation. The original grounding gates, reward, four actions, scaled-context LinUCB, five seeds and baselines are retained. The new pipeline is not deployed.
+
+Run: `python -m docqa.rl_quality_experiment`. Outputs are stored separately in reports/rl-quality. Fixed-arm diagnostics separate answer quality from policy choice. The hindsight oracle is only a diagnostic upper bound on available action rewards, not a usable baseline or learned policy. This exploratory validation set has already been inspected; no independent held-out gain is claimed. No results are claimed before execution.
