@@ -98,7 +98,7 @@ def token_cost(pipeline, question, ranked, action, record):
         ids = gen._prompt_ids(question, passages)["input_ids"]
         output = gen.tokenizer.encode(record.raw_answer, add_special_tokens=False)
         return int(ids.numel()) + len(output), "hf_input_plus_retokenized_output"
-    text = build_prompt(question, passages, include_code=pipeline.cfg.generation.include_code)
+    text = build_prompt(question, passages, include_code=pipeline.cfg.generation.include_code_in_prompt)
     return len(re.findall(r"\w+|[^\w\s]", text + " " + record.raw_answer)), "estimated_prompt_output_tokens"
 
 

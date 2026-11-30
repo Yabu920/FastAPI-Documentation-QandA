@@ -25,3 +25,30 @@ def test_replay_has_no_held_out_updates():
     assert all(sum(c["counts"]) == 8 for c in result["checkpoints"])
     assert len(result["results"]) == 10
     assert result == replay(rows, seeds=range(3), epochs=4)
+
+
+def test_collect_actual_rag_outputs_and_token_cost(tiny_chunks):
+    from docqa.config import Config
+    from docqa.pipeline import DocQAPipeline
+    from docqa.questions import Question
+    from docqa.rl_evaluate import collect
+
+    cfg = Config.load("configs/rl-offline.json")
+    pipeline = DocQAPipeline.from_config(cfg, chunks=tiny_chunks)
+    question = Question(
+        "test-real-collection",
+        "How do I make a query parameter optional?",
+        "direct", "dev", "answerable",
+        answer_keywords=[["None"]],
+        relevant_sources=["tutorial/query-params.md"],
+    )
+    rows = collect(pipeline, [question], 0.0001)
+    assert [r["action"] for r in rows] == list(ACTIONS)
+    assert all(r["tokens"] > 0 for r in rows if r["action"])
+    assert all(
+        r["token_kind"] == "estimated_prompt_output_tokens"
+        for r in rows if r["action"]
+    )
+    assert rows[-1]["abstained"] and rows[-1]["tokens"] == 0
+    assert rows[-1]["reward"] == 0
+    assert rows[-1]["token_kind"] == "no_generation"
