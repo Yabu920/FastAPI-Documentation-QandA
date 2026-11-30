@@ -176,3 +176,30 @@ is not the default. The additional API requires a new regression run.
 The previous experiments modify the learner but cannot repair irrelevant extractive answers. This isolated experiment recollects development and validation outcomes with normalized BM25, inverse-document-frequency weighted content coverage and heading coverage. Verbatim sentences are ranked by question relevance, specificity, heading relevance and passage rank, with a redundancy penalty. No labels or expected answers enter generation. The original grounding gates, reward, four actions, scaled-context LinUCB, five seeds and baselines are retained. The new pipeline is not deployed.
 
 Run: `python -m docqa.rl_quality_experiment`. Outputs are stored separately in reports/rl-quality. Fixed-arm diagnostics separate answer quality from policy choice. The hindsight oracle is only a diagnostic upper bound on available action rewards, not a usable baseline or learned policy. This exploratory validation set has already been inspected; no independent held-out gain is claimed. No results are claimed before execution.
+
+
+### Recorded quality experiment
+
+Evidence commit b0eab9f; [summary](../reports/rl-quality/summary.json).
+Windows verification before dashboard extension: 77 passed, 1 warning, 8.27 s.
+
+| Validation metric | Original RAG | Evidence-aware RAG |
+|---|---:|---:|
+| Mean reward ± SD | -0.5932 ± 0.1691 | -0.5575 ± 0.1972 |
+| Coverage | 38.57% | 45.71% |
+| Mean per-seed proxy accuracy among answered | 15.71% | 28.36% |
+| False abstention | 55% | 46.67% |
+| Correct abstention | 100% | 100% |
+| Mean estimated tokens/request | 360.31 | 289.63 |
+
+Both pipelines used scaled-context LinUCB, 14 validation questions and five
+seeds. Evidence-aware LinUCB selected 1/3/5/0 passages 21/6/6/37 times.
+It outscored random (-1.1443) and cheapest retrieval (-1.0333) but not
+best fixed or always abstain (0). Fixed k=1 proxy-correct counts rose
+from 3/14 to 4/14 on both development and validation, while validation
+k=5 fell from 2/14 to 1/14. Both hindsight oracles found a correct answer
+on only 5/14 validation questions. Correct abstention was measured on
+two insufficient-evidence questions repeated across seeds.
+No independent test or statistical significance claim is warranted.
+The read-only quality dashboard displays these results; existing live
+answering modes are unchanged. Run final regression tests after updating.

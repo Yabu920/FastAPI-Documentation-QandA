@@ -187,5 +187,21 @@ def experimental_ask(body: AskRequest) -> dict:
     return payload
 
 
+QUALITY_SUMMARY_PATH = Path(__file__).resolve().parents[1] / "reports" / "rl-quality" / "summary.json"
+
+
+@app.get("/rl/quality/summary")
+def quality_summary() -> dict:
+    try:
+        data = json.loads(QUALITY_SUMMARY_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="Run python -m docqa.rl_quality_experiment first.") from exc
+    if (not isinstance(data, dict) or data.get("evaluation_split") != "val"
+            or data.get("test_used") is not False or data.get("reward_changed") is not False
+            or not isinstance(data.get("results"), list)):
+        raise HTTPException(status_code=503, detail="Invalid quality experiment summary.")
+    return data
+
+
 if CLIENT_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(CLIENT_DIR), html=True), name="client")

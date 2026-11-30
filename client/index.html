@@ -85,6 +85,10 @@
     <p class="muted">Original reward unchanged. These results are not fresh held-out evidence.</p>
     <button id="load-context" type="button">Compare context experiments</button>
     <div id="context-results" role="status" aria-live="polite"></div>
+    <h3>Evidence-aware RAG — validation only</h3>
+    <p class="muted">Recorded corpus-based results, unchanged reward. Not a deployed answering policy.</p>
+    <button id="load-quality" type="button">Compare answer quality experiments</button>
+    <div id="quality-results" role="status" aria-live="polite"></div>
   </section>
 </main>
 <script>
@@ -159,6 +163,21 @@
           pct(row.proxy_accuracy) + '</td><td>' + pct(row.false_abstention) + '</td><td>' +
           pct(row.correct_abstention) + '</td></tr>').join('') +
         '</tbody></table></div><p class="bad">Coverage improved, but reward and answer quality remain weak. Experimental mode is for research demonstration only.</p>';
+    } catch (err) { target.textContent = String(err); }
+  });
+
+  document.getElementById('load-quality').addEventListener('click', async () => {
+    const target = document.getElementById('quality-results');
+    target.textContent = 'Loading comparison…';
+    try {
+      const r = await fetch('/rl/quality/summary');
+      const d = await r.json();
+      if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : r.statusText);
+      const pct = v => v == null ? 'n/a' : (100 * Number(v)).toFixed(1) + '%';
+      const num = v => v == null ? 'n/a' : Number(v).toFixed(3);
+      target.innerHTML = '<p class="muted">' + esc(d.evidence) + '</p><div style="overflow:auto"><table><thead><tr><th>Pipeline / policy</th><th>Reward ± SD</th><th>Coverage</th><th>Proxy accuracy</th><th>False abstention</th><th>Correct abstention</th><th>Estimated tokens</th></tr></thead><tbody>' +
+        d.results.filter(x => x.split === 'val').map(x => '<tr><td>' + esc(x.experiment) + ' / ' + esc(x.policy) + '</td><td>' + num(x.mean_reward) + ' ± ' + num(x.mean_reward_sd) + '</td><td>' + pct(x.coverage) + '</td><td>' + pct(x.proxy_accuracy) + '</td><td>' + pct(x.false_abstention) + '</td><td>' + pct(x.correct_abstention) + '</td><td>' + num(x.mean_tokens) + '</td></tr>').join('') +
+        '</tbody></table></div><p class="bad">Exploratory validation only. Neither learner beats always-abstain on mean reward.</p>';
     } catch (err) { target.textContent = String(err); }
   });
 </script>

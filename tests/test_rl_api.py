@@ -54,3 +54,23 @@ def test_experimental_api_is_separate_and_config_bound(tmp_path, monkeypatch):
         summary["settings"] = {}
         assert client.post("/rl/context/ask", json={"question": "How do I use CORS?"}).status_code == 409
         assert client.post("/ask", json={"question": "How do I use CORS?"}).status_code == 200
+
+
+def test_quality_summary_available_and_missing(tmp_path, monkeypatch):
+    import json
+    from fastapi.testclient import TestClient
+    from server import app as module
+
+    monkeypatch.setenv("DOCQA_CONFIG", "configs/rl-offline.json")
+    path = tmp_path / "summary.json"
+    monkeypatch.setattr(module, "QUALITY_SUMMARY_PATH", path)
+    summary = {"evaluation_split": "val", "test_used": False,
+               "reward_changed": False, "results": []}
+    with TestClient(module.app) as client:
+        assert client.get("/rl/quality/summary").status_code == 503
+        path.write_text(json.dumps(summary), encoding="utf-8")
+        assert client.get("/rl/quality/summary").json() == summary
+        summary["test_used"] = True
+        path.write_text(json.dumps(summary), encoding="utf-8")
+        assert client.get("/rl/quality/summary").status_code == 503
+        assert client.post("/ask", json={"question": "How do I use CORS?"}).status_code == 200
