@@ -16,6 +16,8 @@ This server is not needed for evaluation; `python -m docqa ask` covers the CLI p
 from __future__ import annotations
 
 import os
+import json
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -26,6 +28,7 @@ from pydantic import BaseModel, Field, field_validator
 from docqa.config import Config
 from docqa.errors import DocQAError, EmptyQuestionError
 from docqa.pipeline import DocQAPipeline
+from docqa.rl import LinUCB, context_features, perform_action, token_cost
 
 CLIENT_DIR = Path(__file__).resolve().parents[1] / "client"
 
@@ -82,6 +85,56 @@ def ask(body: AskRequest) -> dict:
     except DocQAError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     return record.to_dict()
+
+
+def _rl_artifact(name: str):
+    root = Path(__file__).resolve().parents[1]
+    path = root / "reports" / "rl" / name
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Run python -m docqa.rl_evaluate before using adaptive mode.",
+        ) from exc
+
+
+@app.get("/rl/summary")
+def rl_summary() -> dict:
+    return _rl_artifact("summary.json")
+
+
+@app.post("/rl/ask")
+def adaptive_ask(body: AskRequest) -> dict:
+    summary = _rl_artifact("summary.json")
+    checkpoints = _rl_artifact("checkpoints.json")
+    # The checkpoint is tied to the evaluation configuration. No online labels
+    # or held-out rewards are used to update the deployed policy.
+    if summary["settings"] != app.state.settings:
+        raise HTTPException(status_code=409,
+                            detail="Start the server with the same config used for RL evaluation (configs/rl-offline.json by default).")
+    if not checkpoints:
+        raise HTTPException(status_code=503, detail="No trained checkpoint available.")
+    learner = LinUCB.from_checkpoint(checkpoints[0])
+    pipeline = app.state.pipeline
+    try:
+        start = time.perf_counter()
+        ranked = pipeline.retrieve(body.question, 5)
+        rank_seconds = time.perf_counter() - start
+        x = context_features(body.question, ranked)
+        action = learner.select(x, explore=False)
+        record = perform_action(pipeline, body.question, ranked, action)
+        tokens, kind = token_cost(pipeline, body.question, ranked, action, record)
+    except EmptyQuestionError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except DocQAError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    payload = record.to_dict()
+    payload["timings"]["retrieval"] = rank_seconds
+    payload["rl"] = {"action": action, "context": x.tolist(),
+                     "seed": checkpoints[0]["seed"], "tokens": tokens,
+                     "token_kind": kind, "policy": "frozen_linucb"}
+    return payload
 
 
 if CLIENT_DIR.is_dir():

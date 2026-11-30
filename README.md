@@ -96,3 +96,13 @@ full API -> pipeline -> retrieval -> generation path on the committed corpus.
 - [Rekik Alemayehu](https://github.com/rekikalemayehu) (Rekik Alemayehu)
 - [tesamuel130](https://github.com/tesamuel130) (Samuel Tesfaye) 
 - [ruthbiniam](https://github.com/ruthbiniam) (Ruth Biniam)
+
+## Class 3 — Adaptive retrieval and abstention
+
+This branch extends the original RAG project with a contextual LinUCB learner,
+four actions, labelled offline feedback, and an integrated adaptive Q&A mode.
+See [Class 3 design and reproduction instructions](docs/class3-rl.md).
+The offline demo does not require Docker, a GPU, or an external API key.
+Results are generated from actual BM25/extractive predictions and labelled
+correctness proxies. Do not describe them as Transformer or human-evaluated
+performance. Run the experiment before using the adaptive UI.

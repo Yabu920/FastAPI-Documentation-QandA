@@ -82,6 +82,7 @@ def perform_action(pipeline, question, ranked, action):
                             retriever=pipeline.retriever.name,
                             generator=pipeline.generator.name,
                             model=pipeline.generator.model_name,
+                            timings={"retrieval": 0.0, "generation": 0.0},
                             settings={"top_k": 0, "passages_for_generation": 0})
     if action not in ACTIONS:
         raise ValueError("unknown action")
@@ -89,7 +90,7 @@ def perform_action(pipeline, question, ranked, action):
 
 
 def token_cost(pipeline, question, ranked, action, record):
-    if not action or not record.raw_answer:
+    if not action or (not record.raw_answer and not record.timings.get("generation", 0)):
         return 0, "no_generation"
     passages = ranked[:action]
     gen = pipeline.generator

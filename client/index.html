@@ -63,6 +63,7 @@
   required
 />
     <button id="b" type="submit">Ask</button>
+    <label><input id="adaptive" type="checkbox"> Use trained adaptive policy (Class 3)</label>
   </form>
   <div
     id="out"
@@ -70,6 +71,12 @@
     aria-live="polite"
     aria-atomic="true"
   ></div>
+  <section class="card" aria-labelledby="rl-heading">
+    <h2 id="rl-heading">Learning from feedback — Class 3</h2>
+    <p class="muted">Offline reward replay. Correctness is a labelled proxy, not a human grade. No live learning occurs during the demo.</p>
+    <button id="load-rl" type="button">Load evaluation results</button>
+    <div id="rl-results" role="status" aria-live="polite"></div>
+  </section>
 </main>
 <script>
   const f = document.getElementById('f'), q = document.getElementById('q'), b = document.getElementById('b'), out = document.getElementById('out');
@@ -78,7 +85,7 @@
     e.preventDefault();
     b.disabled = true; out.innerHTML = '<div class="card muted">Retrieving and generating…</div>';
     try {
-      const r = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q.value})});
+      const r = await fetch(document.getElementById('adaptive').checked ? '/rl/ask' : '/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q.value})});
       const d = await r.json();
       if (!r.ok) { out.innerHTML = `<div class="card bad">${esc(Array.isArray(d.detail) ? d.detail.map(e => e.msg || "Invalid input").join("; ") : (d.detail || r.statusText))}</div>`; return; }
       const cites = d.citations.length
@@ -90,6 +97,7 @@
         <div class="card">
           <div class="answer ${d.abstained ? 'abstain' : ''}">${esc(d.answer)}</div>
           ${d.abstained ? `<p class="muted">Abstained: ${esc(d.abstain_reason)}</p>` : ''}
+          ${d.rl ? '<p class="muted">Frozen LinUCB action: ' + (d.rl.action === 0 ? 'Abstain' : esc(d.rl.action) + ' passages') + ' · ' + esc(d.rl.tokens) + ' token units (' + esc(d.rl.token_kind) + ')</p>' : ''}
           ${cites}
           <p class="muted">${esc(d.retriever)} · ${esc(d.generator)} (${esc(d.model)}) · retrieval ${d.timings.retrieval.toFixed(2)}s · generation ${d.timings.generation.toFixed(2)}s</p>
           <details><summary>Debug: raw model output, sentence support, retrieved passages</summary>
@@ -99,6 +107,29 @@
         </div>`;
     } catch (err) { out.innerHTML = `<div class="card bad">Request failed: ${esc(err)}</div>`; }
     finally { b.disabled = false; }
+  });
+
+  document.getElementById('load-rl').addEventListener('click', async () => {
+    const target = document.getElementById('rl-results');
+    target.textContent = 'Loading evaluation…';
+    try {
+      const r = await fetch('/rl/summary');
+      const data = await r.json();
+      if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : r.statusText);
+      const held = data.results.filter(row => row.split === 'test');
+      const num = v => v == null ? 'n/a' : Number(v).toFixed(3);
+      const pct = v => v == null ? 'n/a' : (100 * Number(v)).toFixed(1) + '%';
+      target.innerHTML = '<p>' + esc(data.evidence) + '</p><p class="muted">' +
+        esc(data.retriever) + ' / ' + esc(data.generator) + ' · ' + esc(data.seeds.length) +
+        ' seeds · best fixed dev action ' + esc(data.best_fixed_dev) + '</p>' +
+        '<div style="overflow:auto"><table style="border-collapse:collapse;width:100%"><thead><tr>' +
+        '<th>Policy</th><th>Reward ± SD</th><th>Coverage</th><th>False abstention</th><th>Correct abstention</th><th>Action counts (1/3/5/0)</th></tr></thead><tbody>' +
+        held.map(row => '<tr><td>' + esc(row.policy) + '</td><td>' + num(row.mean_reward) + ' ± ' +
+        num(row.mean_reward_sd) + '</td><td>' + pct(row.coverage) + '</td><td>' +
+        pct(row.false_abstention) + '</td><td>' + pct(row.correct_abstention) + '</td><td>' +
+        [1,3,5,0].map(a => esc(row.action_counts[String(a)])).join(' / ') + '</td></tr>').join('') +
+        '</tbody></table></div>' + data.warnings.map(w => '<p class="bad">' + esc(w) + '</p>').join('');
+    } catch (err) { target.textContent = String(err); }
   });
 </script>
 </body>
