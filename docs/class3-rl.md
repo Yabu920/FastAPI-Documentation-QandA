@@ -62,3 +62,11 @@ reports/rl. No results are claimed until those commands finish successfully.
 
 For the full original Transformer environment follow the Class 2 README.
 Do not mix a checkpoint generated from one configuration with another.
+
+Shortcut for Windows (runs tests, validates the dataset, collects reports, then serves the demo):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify-class3.ps1 -Serve
+```
+
+The execution-policy override is limited to this PowerShell process. Actual test and experiment output must be reviewed before submission. Team members should record their own real review, testing, corrections and interpretation; preserve the original commits and credit AI assistance according to course policy.

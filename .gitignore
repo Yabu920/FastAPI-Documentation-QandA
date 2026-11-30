@@ -74,3 +74,6 @@ Thumbs.db
 *.tmp
 *.bak
 *.orig
+
+# Class 3 lightweight environment
+.venv-rl/
