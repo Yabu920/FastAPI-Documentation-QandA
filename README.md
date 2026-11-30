@@ -28,7 +28,7 @@ src/docqa/
   questions.py, metrics.py, evaluate_*.py   Evaluation
 configs/             default.json (dense + flan-t5-base), final.json (hybrid + Qwen2.5-0.5B)
 data/processed/      Preprocessed documentation chunks
-data/evaluation/     58 labelled evaluation questions (dev/val/test)
+data/evaluation/     64 labelled evaluation questions (14 dev / 14 val / 36 test)
 tests/               Unit and integration tests
 ```
 
@@ -106,3 +106,20 @@ The offline demo does not require Docker, a GPU, or an external API key.
 Results are generated from actual BM25/extractive predictions and labelled
 correctness proxies. Do not describe them as Transformer or human-evaluated
 performance. Run the experiment before using the adaptive UI.
+
+
+### Recorded Class 3 results
+
+The original five-seed experiment used the committed FastAPI corpus, BM25 and
+extractive generation. LinUCB reached mean held-out reward 0.000 but abstained
+on all 180 decisions; random scored -1.023 ± 0.098 and k=1 scored -1.091.
+The validation-only false-abstention penalty experiment increased LinUCB
+coverage from 0% to 100%, but proxy accuracy was only 17.14% and correct
+abstention fell to 0%. Neither policy is a reliable adaptive Q&A system.
+
+See [experiment analysis and limitations](docs/class3-results.md),
+[original summary](reports/rl/summary.json),
+[mitigation summary](reports/rl-mitigation/summary.json) and
+[demo and team review guide](docs/class3-submission.md).
+The original frozen policy remains available in the UI to demonstrate the
+observed failure; use ordinary Class 2 mode for grounded Q&A.
