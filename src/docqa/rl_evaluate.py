@@ -52,13 +52,15 @@ def summarise(rows):
                 action_counts={str(a):sum(r["action"] == a for r in rows) for a in ACTIONS})
 
 
-def replay(rows, seeds=range(5), epochs=20, alpha=0.5, evaluation_splits=("val", "test")):
+def replay(rows, seeds=range(5), epochs=20, alpha=0.5, evaluation_splits=("val", "test"), balanced_warmup=False):
     evaluation_splits = tuple(evaluation_splits)
     if not evaluation_splits or len(set(evaluation_splits)) != len(evaluation_splits) or not set(evaluation_splits) <= {"val", "test"}:
         raise ValueError("evaluation splits must be val and/or test")
     seeds = list(seeds)
     if len(seeds) < 3 or len(set(seeds)) != len(seeds) or epochs < 1:
         raise ValueError("at least three distinct seeds and positive epochs required")
+    if balanced_warmup and epochs < len(ACTIONS):
+        raise ValueError("balanced warmup requires four or more epochs")
     table = {(r["id"], r["action"]): r for r in rows}
     if len(table) != len(rows):
         raise ValueError("duplicate reward table entries")
@@ -76,13 +78,17 @@ def replay(rows, seeds=range(5), epochs=20, alpha=0.5, evaluation_splits=("val",
         rng = np.random.default_rng(seed)
         schedule = [str(q) for _ in range(epochs) for q in rng.permutation(ids["dev"])]
         learner = LinUCB(alpha=alpha, seed=seed)
+        warmup = np.random.default_rng(seed + 2000).permutation(ACTIONS)
         for policy, arm in policies.items():
             total = 0.0
             random = np.random.default_rng(seed + 1000)
             for step, q in enumerate(schedule, 1):
                 x = table[q,1]["features"]
-                action = (learner.select(x) if policy == "linucb" else
-                          int(random.choice(ACTIONS)) if policy == "random" else arm)
+                if balanced_warmup and policy == "linucb" and step <= len(ACTIONS) * len(ids["dev"]):
+                    action = int(warmup[(step - 1) // len(ids["dev"])])
+                else:
+                    action = (learner.select(x) if policy == "linucb" else
+                              int(random.choice(ACTIONS)) if policy == "random" else arm)
                 row = table[q,action]
                 if policy == "linucb":
                     learner.update(action, x, row["reward"])

@@ -106,3 +106,35 @@ reproducible with the same corpus, configuration, package environment and seed
 schedule; measured wall-clock timings may differ. This report is based on the
 committed Windows experiment files, not an independently executed cloud run.
 Latest test count must be recorded by the team after running pytest.
+
+
+## Follow-up: context saturation and exploration
+
+Development diagnostics (56 recorded rows, 14 questions) show that the raw
+top BM25 scores range from 9.9549 to 35.9278, but their tanh-transformed feature
+is effectively 1 for every question. Each retrieval depth produces only
+3 proxy-correct answers out of 14 requests (3 of 8 answerable questions).
+The mean reward is negative for every retrieval arm. For example, dev-01
+retrieves documentation on optional query parameter *models*, rather than the
+intended individual query parameter. High sentence support alone does not
+establish that an answer addresses the question.
+
+A new exploratory experiment uses log scores, a relative top-two score gap,
+log question length and log score per word, standardized using development
+questions only. It also compares a four-epoch balanced exploration schedule:
+each of the four arms is tried once for each development request, followed
+by ordinary LinUCB updates for the remaining 16 epochs. Total rounds, original
+reward and five seeds are unchanged. The stored top-five ranking supplies
+observable features; labels are used only for feedback and evaluation.
+Three variants isolate scaling and the additional warmup effect.
+
+Run from the repository root:
+
+```powershell
+.\.venv-rl\Scripts\python.exe -m docqa.rl_context_experiment
+```
+
+Reports are saved separately to reports/rl-context. Only dev/validation rows
+are used; original held-out results and deployed checkpoint remain unchanged.
+No improvement on unseen questions is claimed before the new results are
+reviewed. This does not change the underlying generator or fix its errors.
