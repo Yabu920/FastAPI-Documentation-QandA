@@ -70,3 +70,31 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/verify-class3.
 ```
 
 The execution-policy override is limited to this PowerShell process. Actual test and experiment output must be reviewed before submission. Team members should record their own real review, testing, corrections and interpretation; preserve the original commits and credit AI assistance according to course policy.
+
+
+## Observed original experiment and follow-up
+
+The original Windows run (evidence commit 7ccfa66) found all five frozen
+LinUCB policies abstained on all 36 test questions: 180/180 abstain actions,
+zero coverage, 100% false abstention and 100% correct abstention. Mean reward
+0.000 was tied with best fixed and always abstain; random and cheapest
+retrieval scored -1.023 and -1.091 respectively. This is not a successful
+Q&A policy despite its higher reward than two baselines. The learner selected
+abstention 274–277 of 280 development rounds per seed. A concrete demo
+failure: it abstained on an in-scope CORS middleware question. Correctness
+is a strict automatic proxy; it should be manually checked.
+
+The original assignment reward and original reports are unchanged.
+Run a separate, exploratory mitigation experiment:
+
+```powershell
+.\.venv-rl\Scripts\python.exe -m docqa.rl_mitigation
+```
+
+The alternative gives a -2 penalty to abstaining on an answerable question.
+It uses existing labelled outputs only, trains on dev and evaluates on
+validation. It does not access test rows for learning or evaluation, change
+the production checkpoint, or imply that the mitigation improves results.
+Compare both objectives, answer coverage, false/correct abstention and
+proxy accuracy; the already observed original test is not fresh confirmation.
+Reports go to reports/rl-mitigation. No new results are claimed here.

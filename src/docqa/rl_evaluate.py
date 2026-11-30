@@ -52,7 +52,10 @@ def summarise(rows):
                 action_counts={str(a):sum(r["action"] == a for r in rows) for a in ACTIONS})
 
 
-def replay(rows, seeds=range(5), epochs=20, alpha=0.5):
+def replay(rows, seeds=range(5), epochs=20, alpha=0.5, evaluation_splits=("val", "test")):
+    evaluation_splits = tuple(evaluation_splits)
+    if not evaluation_splits or len(set(evaluation_splits)) != len(evaluation_splits) or not set(evaluation_splits) <= {"val", "test"}:
+        raise ValueError("evaluation splits must be val and/or test")
     seeds = list(seeds)
     if len(seeds) < 3 or len(set(seeds)) != len(seeds) or epochs < 1:
         raise ValueError("at least three distinct seeds and positive epochs required")
@@ -60,9 +63,9 @@ def replay(rows, seeds=range(5), epochs=20, alpha=0.5):
     if len(table) != len(rows):
         raise ValueError("duplicate reward table entries")
     ids = {s: sorted({r["id"] for r in rows if r["split"] == s})
-           for s in ("dev", "val", "test")}
+           for s in ("dev", *evaluation_splits)}
     if not all(ids.values()) or len(set().union(*map(set, ids.values()))) != sum(map(len, ids.values())):
-        raise ValueError("nonempty disjoint dev, val and test required")
+        raise ValueError("nonempty disjoint development and evaluation splits required")
     if any((q,a) not in table for subset in ids.values() for q in subset for a in ACTIONS):
         raise ValueError("incomplete reward table")
     fixed = max(ACTIONS, key=lambda a: np.mean([table[q,a]["reward"] for q in ids["dev"]]))
@@ -86,7 +89,7 @@ def replay(rows, seeds=range(5), epochs=20, alpha=0.5):
                 total += row["reward"]
                 curves.append(dict(seed=seed, policy=policy, step=step,
                                    action=action, reward=row["reward"], running_mean=total/step))
-            for split in ("val", "test"):
+            for split in evaluation_splits:
                 selected = []
                 for q in ids[split]:
                     x = table[q,1]["features"]
@@ -99,7 +102,7 @@ def replay(rows, seeds=range(5), epochs=20, alpha=0.5):
                 runs.append(dict(seed=seed, policy=policy, split=split, **summarise(selected)))
         checkpoints.append(dict(seed=seed, **learner.checkpoint()))
     aggregate = []
-    for split in ("val", "test"):
+    for split in evaluation_splits:
         for policy in policies:
             subset = [r for r in runs if r["split"] == split and r["policy"] == policy]
             rec = dict(split=split, policy=policy, seeds=len(subset))
